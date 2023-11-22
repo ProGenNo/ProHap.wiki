@@ -1,4 +1,22 @@
-As for every Snakemake pipeline, you will need to create a configuration file. This can be done using the simple GUI at [https://progenno.github.io/ProHap/](https://progenno.github.io/ProHap/). Below are a few examples of using the configuration file:
+As for every Snakemake pipeline, you will need to create a configuration file. This can be done using the simple GUI at https://progenno.github.io/ProHap/. Most of the parameters have a default value and do not have to be explicitly specified, unless a specific behavior of ProHap or ProVar is desired. Any required values that are missing will be highlighted by the `MISSING` keyword in the configuration file content. 
+
+ ### Requirements
+
+Install Snakemake following [this guide](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html), _Installation via Conda/Mamba_. 
+
+Note that ProHap has been developed and tested on Ubuntu. If there are any problems running it on other platforms (such as Mac or Windows), please report an issue and we will try to resolve it.
+
+ ### Usage
+
+Follow these steps to use the ProHap / ProVar pipeline:
+
+1. Clone the ProHap repository, and navigate to the corresponding directory: `git clone https://github.com/ProGenNo/ProHap.git; cd ProHap/;`
+2. Use https://progenno.github.io/ProHap/ to specify the configuration. Copy the configuration text at the bottom of the page.
+3. Create a file called `config.yaml` in the root directory of ProHap (next to the `Snakefile`). Paste the configuration text into this file.
+4. Test Snakemake with a dry-run: `snakemake -c3 -n -q`
+5. Run the Snakemake pipeline to create your protein database, specifying the number of available CPU cores in the `-cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
+
+Below is the description of all the configuration parameters:
 
  ## 1: General parameters
 
