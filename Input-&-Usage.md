@@ -6,6 +6,8 @@ Install Snakemake following [this guide](https://snakemake.readthedocs.io/en/sta
 
 Note that ProHap has been developed and tested on Ubuntu. If there are any problems running it on other platforms (such as Mac or Windows), please report an issue and we will try to resolve it.
 
+Using ProHap with the 1000 Genomes Project data set (as per default) requires about 1TB disk space!
+
  ### Usage
 
 Follow these steps to use the ProHap / ProVar pipeline:
