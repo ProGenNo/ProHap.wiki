@@ -18,6 +18,45 @@ Follow these steps to use the ProHap / ProVar pipeline:
 
 Below is the description of all the configuration parameters:
 
+ ## Input files
+
+ ### ProVar
+
+Provide a [VCF file](https://en.wikipedia.org/wiki/Variant_Call_Format) (variant call format, tab-separated) with variants on all chromosomes, as per the example below. It is possible to provide multiple VCF files to be combined -- this has to be specified in the configuration (see below).
+
+Example VCF with minimum required information:
+
+```
+#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO
+5       1415176 var_1   G       A       .       .       AF=0.18
+16      176467  var_99  G       C       .       .       .
+```
+
+Alternatively, you can collect your variants into a CSV file, and use the script in [src/csv_to_vcf.py](https://github.com/ProGenNo/ProHap/blob/main/src/csv_to_vcf.py) to convert it into the VCF file before running ProVar.
+
+ ### ProHap
+
+Provide one phased genotype VCF file per chromosome and an associated sample metadata file (tab-separated) as per the example below, or refer to the [1000 Genomes Project](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000_genomes_project/release/20190312_biallelic_SNV_and_INDEL/) data set.
+
+_sample_chr5.vcf:_
+```
+#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  SAMPLE1 SAMPLE2 SAMPLE3 SAMPLE4
+5       1415176 var_1   G       A       .       .       AF=0.18 GT      0|0     1|0     0|1     1|1  
+```
+_sample_chr16.vcf:_
+```
+#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  SAMPLE1 SAMPLE2 SAMPLE3 SAMPLE4
+16      176467  var_99  G       C       .       .       AF=0.01 GT      0|0     0|0     0|1     0|1  
+```
+Sample metadata file (if you do not wish to run population analysis, specify _ALL_ in the `Superpopulation Code` and `Population Code` fields):
+```
+Sample name     Sex     Population code Superpopulation code
+SAMPLE1         female  GBR             EUR
+SAMPLE2         male    GBR             EUR
+SAMPLE3         male    ASW             AFR
+SAMPLE4         female  ASW             AFR
+```
+
  ## 1: General parameters
 
 These parameters apply to both ProHap and ProVar:
