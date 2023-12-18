@@ -50,7 +50,7 @@ _sample_chr16.vcf:_
 #CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  SAMPLE1 SAMPLE2 SAMPLE3 SAMPLE4
 16      176467  var_99  G       C       .       .       AF=0.01 GT      0|0     0|0     0|1     0|1  
 ```
-Sample metadata file (if you do not wish to run population analysis, specify _ALL_ in the `Superpopulation Code` and `Population Code` fields):
+Sample metadata file with the minimal required information (if you do not wish to run population analysis, specify _ALL_ in the `Superpopulation code` and `Population code` fields):
 ```
 Sample name     Sex     Population code Superpopulation code
 SAMPLE1         female  GBR             EUR
