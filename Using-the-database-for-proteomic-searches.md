@@ -21,9 +21,9 @@ Examples of input files and configuration can be found along with the annotation
     - `Sequence`: Amino acid sequence of the peptide
     - `Proteins`: List of protein accessions matching the concatenated FASTA file (e.g., `prot_123ab`), separated by semicolon
     - `Positions`: Positions of the first amino acid within the proteins above \(indexed from 0\), separated by semicolon
-2. Create a new configuration file based on the instructions in _[peptide_annotation/config_example.yaml](https://github.com/ProGenNo/ProHap/blob/main/peptide_annotation/config_example.yaml)_.
-3. Provide the path to the configuration file on line 2 of _peptide_annotation/Snakefile_.
-4. Navigate to the pipeline directory (e.g., `cd peptide_annotation`)
+4. Navigate to the pipeline directory (e.g., `cd ProHap/peptide_annotation`)
+3. Create a new configuration file based on the instructions in _[config_example.yaml](https://github.com/ProGenNo/ProHap/blob/main/peptide_annotation/config_example.yaml)_.
+4. Provide the path to the configuration file on line 2 of _Snakefile_.
 5. Activate the Conda environment to run Snakemake: `conda activate snakemake`
 6. Test Snakemake with a dry-run: `snakemake -c1 -n -q`
 7. Run the Snakemake pipeline to perform the annotation, specifying the number of available CPU cores in the `--cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
