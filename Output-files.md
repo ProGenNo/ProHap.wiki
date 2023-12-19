@@ -1,6 +1,12 @@
 The main result of the pipeline is the concatenated FASTA file, consisting of the ProHap and/or ProVar output, reference sequences from Ensembl, and common contaminant sequences \([cRAP](https://www.thegpm.org/crap/)\). The file can be used with any search engine, but is optimized for compatibility with [SearchGUI](http://compomics.github.io/projects/searchgui) and [PeptideShaker](http://compomics.github.io/projects/peptide-shaker).
 
-The header of the protein entry is formatted as `>tag|accession|description`. The _accession_ field is used as the identifier of the entry when annotating the peptide-spectrum matches (PSMs). The _description_ field is then used by the [annotation pipeline](https://github.com/ProGenNo/ProHap/tree/main/peptide_annotation) to align the peptide with transcripts, genes, and variant coordinates. The _tag_ can be used to quickly distinguish between contaminants, canonical, haplotype, and variant sequences.
+The header of the protein entry is formatted as `>tag|accession|description`. The _accession_ field is used as the identifier of the entry when annotating the peptide-spectrum matches (PSMs). The _description_ field is then used by the [annotation pipeline](https://github.com/ProGenNo/ProHap/tree/main/peptide_annotation) to align the peptide with transcripts, genes, and variant coordinates. Please note that there can be multiple protein entries sharing the same sequence - therefore, the _description_ field may contain information about multiple proteins. The _tag_ can be used to quickly distinguish between contaminants, canonical, haplotype, and variant sequences.
+
+Possible tag values are:
+ - `generic_cont`: At least one of the matching sequences is a contaminant.
+ - `generic_ensref`: No matching contaminant, at least one of the matching sequences is an Ensembl canonical protein.
+ - `generic_var`: No matching contaminant or canonical protein, at least one of the matching sequences is a variant protein (obtained by ProVar).
+ - `generic_enshap`: No matching contaminant, canonical or variant protein, all of the matching sequences are non-canonical protein haplotypes (obtained by ProHap).
 
 Furthermore, ProHap and ProVar both produce two additional files:
 
