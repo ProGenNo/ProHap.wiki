@@ -1,3 +1,5 @@
+## Concatenated FASTA file
+
 The main result of the pipeline is the concatenated FASTA file, consisting of the ProHap and/or ProVar output, reference sequences from Ensembl, and common contaminant sequences \([cRAP](https://www.thegpm.org/crap/)\). The file can be used with any search engine, but is optimized for compatibility with [SearchGUI](http://compomics.github.io/projects/searchgui) and [PeptideShaker](http://compomics.github.io/projects/peptide-shaker).
 
 The header of the protein entry is formatted as `>tag|accession|description`. The _accession_ field is used as the identifier of the entry when annotating the peptide-spectrum matches (PSMs). The _description_ field is then used by the [annotation pipeline](https://github.com/ProGenNo/ProHap/wiki/Using-the-database-for-proteomic-searches) to align the peptide with transcripts, genes, and variant coordinates. Please note that there can be multiple protein entries sharing the same sequence - therefore, the _description_ field may contain information about multiple proteins. The _tag_ can be used to quickly distinguish between contaminants, canonical, haplotype, and variant sequences.
@@ -10,7 +12,7 @@ Possible tag values are:
 
 Furthermore, ProHap and ProVar both produce two additional files:
 
-### ProHap output
+## ProHap output
 
 1. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified as the _accession_ in the header line.
 
@@ -36,7 +38,7 @@ Furthermore, ProHap and ProVar both produce two additional files:
  - `frequency_population`: Frequency of this haplotype among the populations (as given in the input data set)
  - `frequency_superpopulation`: Frequency of this haplotype among the superpopulations (as given in the input data set)
 
- ### ProVar output
+## ProVar output
 
 1. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified as the _accession_ in the header line.
 
