@@ -36,7 +36,7 @@ Furthermore, ProHap and ProVar both produce two additional files:
  - `frequency_population`: Frequency of this haplotype among the populations (as given in the input data set)
  - `frequency_superpopulation`: Frequency of this haplotype among the superpopulations (as given in the input data set)
 
- ### ProVar
+ ### ProVar output
 
 1. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified as the _accession_ in the header line.
 
