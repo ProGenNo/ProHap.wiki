@@ -15,8 +15,9 @@ Follow these steps to use the ProHap / ProVar pipeline:
 1. Clone the ProHap repository, and navigate to the corresponding directory: `git clone https://github.com/ProGenNo/ProHap.git; cd ProHap/;`
 2. Use https://progenno.github.io/ProHap/ to specify the configuration. Copy the configuration text at the bottom of the page.
 3. Create a file called `config.yaml` in the root directory of ProHap (next to the `Snakefile`). Paste the configuration text into this file.
-4. Test Snakemake with a dry-run: `snakemake -c3 -n -q`
-5. Run the Snakemake pipeline to create your protein database, specifying the number of available CPU cores in the `-cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
+4. Activate the Conda environment to run Snakemake: `conda activate snakemake`
+5. Test Snakemake with a dry-run: `snakemake -c3 -n -q`
+6. Run the Snakemake pipeline to create your protein database, specifying the number of available CPU cores in the `-cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
 
 Below is the description of all the configuration parameters:
 
