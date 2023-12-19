@@ -27,3 +27,18 @@ Examples of input files and configuration can be found along with the annotation
 5. Activate the Conda environment to run Snakemake: `conda activate snakemake`
 6. Test Snakemake with a dry-run: `snakemake -c1 -n -q`
 7. Run the Snakemake pipeline to perform the annotation, specifying the number of available CPU cores in the `--cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
+
+### Annotation output
+
+The peptide annotation pipeline produces a tab-separated file containing the following columns:
+
+- `ID`: Identifier matching the input file
+- `sequence`: Amino acid sequence of the peptide
+- `pep_type1`: Peptide classification based on the influence of genetic variation. The possible values are
+    - _contaminant_: peptide matches a contaminant sequence and should be removed from further analysis
+    - _canonical_: peptide matches a canonical sequence in Ensembl, without the influence of any genetic variation
+    - _single-variant_: peptide contains the product of the alternative allele for one genetic variant
+    - _multi-variant_: peptide contains the product of the alternative allele for a set of two or more genetic variants
+    - _frameshift_: peptide contains the consequence of the alternative allele of a frameshift variant, the frameshift may also be located upstream of the peptide
+    - _variant-no-ref_: Peptide contains the product of the alternative allele for at least one genetic variant. However, the corresponding canonical sequence has not been found in the Ensembl canonical proteome. The peptide should be checked manually.
+    - _canonical-no-ref_: Peptide does not the product of an alternative allele. However, the sequence has not been found in the Ensembl canonical proteome. The peptide should be checked manually.
