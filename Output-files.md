@@ -6,7 +6,9 @@ Furthermore, ProHap and ProVar both produce two additional files:
 
 ### ProHap output
 
-Metadata file provided in a tab-separated text-file format. The columns in the ProHap table are:
+1. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified as the _accession_ in the header line.
+
+2. Metadata file provided in a tab-separated text-file format. The columns given by ProHap are:
  - `chromosome`
  - `TranscriptID`: Identifier of the transcript in Ensembl format (ENSTxxx)
  - `transcript_biotype`: Biotype of the matching transcript in Ensembl.
@@ -15,9 +17,9 @@ Metadata file provided in a tab-separated text-file format. The columns in the P
  - `DNA_changes`: List of changes in the format `position:REF>ALT`, mapped to the DNA coordinates within the chromosome
  - `allele_frequencies`: List of allele frequencies of the variants included in the haplotype
  - `cDNA_changes`: List of changes in the format `position:REF>ALT`, mapped to the coordinates within the cDNA of this transcript
- - `all_protein_changes`: List of changes in the format `position:REF>position:ALT`, mapped to the coordinates within the protein sequence. The start codon is at position 0, so if a change happens in the 5' untranslated region (UTR), its coordinates within the protein are negative.
+ - `all_protein_changes`: List of amino acid changes in the format `position:REF>position:ALT`, mapped to the coordinates within the protein sequence. The start codon is at position 0, so if a change happens in the 5' untranslated region (UTR), its coordinates within the protein are negative.
  - `variant_types`: Type of variant (e.g., SAV, inframe-indel, synonymous, ...) for every variant on the protein level
- - `protein_changes`: List of changes in the protein excluding synonymous mutations.
+ - `protein_changes`: List of amino acid changes in the protein excluding synonymous mutations.
  - `reading_frame`: Canonical reading frame for this transcript, if known.
  - `protein_prefix_length`: Number of codons in the 5' UTR
  - `start_missing`: Boolean - is the canonical annotation of the start codon missing for this transcript?
@@ -28,3 +30,21 @@ Metadata file provided in a tab-separated text-file format. The columns in the P
  - `frequency_population`: Frequency of this haplotype among the populations (as given in the input data set)
  - `frequency_superpopulation`: Frequency of this haplotype among the superpopulations (as given in the input data set)
 
+ ### ProVar
+
+1. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified as the _accession_ in the header line.
+
+2. Metadata file provided in a tab-separated text-file format. The columns given by ProVar are:
+ - `chromosome`
+ - `TranscriptID`: Identifier of the transcript in Ensembl format (ENSTxxx)
+ - `transcript_biotype`: Biotype of the matching transcript in Ensembl.
+ - `variantID`: ID of the variant sequence (unique per transcript x allele), matching to the ID in the FASTA entry description.
+ - `vcfID`: ID of the matching line in the VCF file of provided
+ - `DNA_change`: Change in the format `position:REF>ALT`, mapped to the DNA coordinates within the chromosome
+ - `cDNA_change`: Change in the format `position:REF>ALT`, mapped to the coordinates within the cDNA of this transcript
+ - `protein_change`: Amino acid change in the format `position:REF>ALT`, mapped to the coordinates within the protein sequence. The start codon is at position 0, so if the change happens in the 5' untranslated region (UTR), its coordinates within the protein are negative.
+ - `reading_frame`: Canonical reading frame for this transcript, if known.
+ - `protein_prefix_length`: Number of codons in the 5' UTR
+ - `start_missing`: Boolean - is the canonical annotation of the start codon missing for this transcript?
+ - `start_lost`: Boolean - does the variant cause a loss of the start codon?
+ - `splice_site_affected`: Which splicing site, if any is affected by the variant. (Splice site 0 happens between exon 1 and 2)
