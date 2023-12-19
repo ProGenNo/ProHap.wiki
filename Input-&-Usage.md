@@ -19,7 +19,7 @@ Follow these steps to use the ProHap / ProVar pipeline:
 5. Test Snakemake with a dry-run: `snakemake -c3 -n -q`
 6. Run the Snakemake pipeline to create your protein database, specifying the number of available CPU cores in the `-cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
 
-Below is the description of all the configuration parameters:
+Below is the description of the expected input file format and all the configuration parameters:
 
  ## Input files
 
