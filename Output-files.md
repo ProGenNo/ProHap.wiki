@@ -24,7 +24,7 @@ Furthermore, ProHap and ProVar both produce two additional files:
 
 ## ProHap output
 
-1. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified as the _accession_ in the header line.
+1. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
 
 2. Metadata file provided in a tab-separated text-file format. The columns given by ProHap are:
  - `chromosome`
@@ -50,7 +50,7 @@ Furthermore, ProHap and ProVar both produce two additional files:
 
 ## ProVar output
 
-1. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified as the _accession_ in the header line.
+1. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
 
 2. Metadata file provided in a tab-separated text-file format. The columns given by ProVar are:
  - `chromosome`
