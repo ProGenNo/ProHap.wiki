@@ -1,12 +1,14 @@
 ## Concatenated FASTA file
 
-The main result of the pipeline is the concatenated FASTA file, consisting of the ProHap and/or ProVar output, reference sequences from Ensembl, and common contaminant sequences \([cRAP](https://www.thegpm.org/crap/)\). The file can be used with any search engine, but is optimized for compatibility with [SearchGUI](http://compomics.github.io/projects/searchgui) and [PeptideShaker](http://compomics.github.io/projects/peptide-shaker). The resulting file has the following format:
+The main result of the pipeline is the concatenated FASTA file, consisting of the ProHap and/or ProVar output, reference sequences from Ensembl, and contaminant sequences. The resulting file has the following format:
 ```
 >tag|accession|<positions_within_protein> <protein_starts> <matching_proteins> <reading_frames>
 PROTEINSEQUENCE
 ```
 
 The header of the protein entry is formatted as `>tag|accession|description`. The _accession_ field is used as the identifier of the entry when annotating the peptide-spectrum matches (PSMs). The _description_ field is then used by the [annotation pipeline](https://github.com/ProGenNo/ProHap/wiki/Using-the-database-for-proteomic-searches) to align the peptide with transcripts, genes, and variant coordinates. Please note that there can be multiple protein entries sharing the same sequence - therefore, the _description_ field may contain information about multiple proteins. The _tag_ can be used to quickly distinguish between contaminants, canonical, haplotype, and variant sequences.
+
+Optionally, the concatenated FASTA can be simplified, and the _tag_ and the information contained in the _description_ fields extracted to a tab-separated file. The simplified FASTA file will then contain only the protein accession, and the name of the associated gene. Contaminant sequences aren't labelled with gene names but rather marked as contaminants. This option is recommended for compatibility with search engines and other tools.
 
 Possible tag values are:
  - `generic_cont`: At least one of the matching sequences is a contaminant.
@@ -24,9 +26,7 @@ Furthermore, ProHap and ProVar both produce two additional files:
 
 ## ProHap output
 
-1. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
-
-2. Metadata file provided in a tab-separated text-file format. The columns given by ProHap are:
+1. Haplotype table file provided in a tab-separated text-file format. The columns given by ProHap are:
  - `chromosome`
  - `TranscriptID`: Identifier of the transcript in Ensembl format (ENSTxxx)
  - `transcript_biotype`: Biotype of the matching transcript in Ensembl.
@@ -48,11 +48,11 @@ Furthermore, ProHap and ProVar both produce two additional files:
  - `frequency_population`: Frequency of this haplotype among the populations (as given in the input data set)
  - `frequency_superpopulation`: Frequency of this haplotype among the superpopulations (as given in the input data set)
 
+2. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
+
 ## ProVar output
 
-1. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
-
-2. Metadata file provided in a tab-separated text-file format. The columns given by ProVar are:
+1. Metadata file provided in a tab-separated text-file format. The columns given by ProVar are:
  - `chromosome`
  - `TranscriptID`: Identifier of the transcript in Ensembl format (ENSTxxx)
  - `transcript_biotype`: Biotype of the matching transcript in Ensembl.
@@ -66,3 +66,5 @@ Furthermore, ProHap and ProVar both produce two additional files:
  - `start_missing`: Boolean - is the canonical annotation of the start codon missing for this transcript?
  - `start_lost`: Boolean - does the variant cause a loss of the start codon?
  - `splice_site_affected`: Which splicing site, if any is affected by the variant. (Splice site 0 happens between exon 1 and 2)
+
+2. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
