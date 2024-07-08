@@ -67,8 +67,10 @@ These parameters apply to both ProHap and ProVar:
 * **Ensembl release**: The number of the Ensembl version to be used (e.g. 110).
 * **Used transcripts**: Choose the set of transcripts to be used in the _in silico_ translation. There are three options:
     * _Default_: ProHap and ProVar will use all the transcripts that have an associated canonical protein sequence in Ensembl. The list of transcripts will be created automatically from the Ensembl reference proteome.
+    * _MANE Select_: ProHap and ProVar will use only transcripts that are labeled as [MANE Select](https://www.ncbi.nlm.nih.gov/refseq/MANE/). For genes that do not include a MANE Select transcript in Ensembl, "Ensembl Canonical" transcripts will be selected. This is only available for Ensembl version 108 and higher.
     * _Select by biotype_: Specify the desired biotypes (as per [Gencode](https://www.gencodegenes.org/pages/biotypes.html)) to be included. The list of transcripts will be created automatically from the Ensembl GTF annotation file.
     * _Provide transcript IDs manually_: Give the path to the CSV file with all the desired transcripts to be included, see the example [here](https://github.com/ProGenNo/ProHap/blob/main/data/transcripts_reference_108.csv).
+* **Contaminants FASTA file**: Give the full or relative path (including the filename) to the FASTA file of contaminant sequences. These will then be added to the final FASTA, and tagged as contaminants. The default contaminant database is created by the [cRAP project](https://www.thegpm.org/crap/), provided in this repository.
 * **Final FASTA file**: Give the full or relative path (including the filename) to the resulting FASTA file.
 
  ## 2: ProHap parameters
