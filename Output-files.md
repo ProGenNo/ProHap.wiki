@@ -1,6 +1,8 @@
 ## Concatenated FASTA file
 
-The main result of the pipeline is the concatenated FASTA file, consisting of the ProHap and/or ProVar output, reference sequences from Ensembl, and contaminant sequences. The resulting file has the following format:
+The main result of the pipeline is the concatenated FASTA file, consisting of the ProHap and/or ProVar output, reference sequences from Ensembl, and contaminant sequences. Translations of untranslated regions (UTRs) of transcripts are not included in this file, wherever the annotation of the canonical start codon is available. 
+
+The resulting file has the following format:
 ```
 >tag|accession|<positions_within_protein> <protein_starts> <matching_proteins> <reading_frames>
 PROTEINSEQUENCE
@@ -26,13 +28,39 @@ Possible tag values are:
 
 The fields included in the description of the FASTA elements are the following:
  - `positions_within_protein`: position of this sub-sequence within the whole protein sequences, delimited by semicolon
- - `protein_starts`: positions of the first residue (usually M) within the whole cDNA translation
+ - `protein_starts`: positions of the first residue (usually M) within the whole cDNA translation, indexed from 0.
  - `matching_proteins`: IDs of the whole protein sequences matching to this sub-sequence. Variant and haplotype IDs can be mapped to the metadata table provided.
- - `reading_frames`: Reading frames in which the matching sequences are translated, if known.
+ - `reading_frames`: Reading frames in which the matching sequences are translated, if known. These are denoted by the offset from the first nucleotide of the cDNA (i.e., 0, 1, or 2).
 
-Furthermore, ProHap and ProVar produce additional files:
+## cDNA translations FASTA
 
-## ProHap output
+FASTA file containing the original translations of variant / haplotype cDNA sequences prior to any optimization and merging with canonical proteins and contaminants. Note that if ignoring variation in UTRs (default configuration of ProHap), UTR sequences are not included here. Otherwise, they are kept in this file. 
+
+The file is formatted as below:
+```
+>tag|accession|<matching_proteins> <protein_starts> <reading_frames>
+PROTEINSEQUENCE
+```
+Since several haplotypes can produce the same protein sequence, the `matching_proteins` field contains the haplotype / variant IDs as found in the metadata table files (see below), separated by semicolon.
+
+## cDNA sequence FASTA (optional)
+
+Optionally cDNA sequences before translation can be written to a separate file. These are cDNA sequences prior to any optimization and merging with canonical proteins and contaminants. Note that if ignoring variation in UTRs (default configuration of ProHap), UTR sequences are not included here. Otherwise, they are kept in this file.
+
+When using ProHap to investigate combinations of variants in the cDNA sequences, we recommend to disable the option to ignore variation in UTRs. This will produce the complete unique cDNA haplotype sequences encoded by the provided genotypes, while the translations of UTRs will still be removed in the concatenated FASTA.
+
+The file is formatted as below:
+```
+>sequence_ID start:<number>
+AGCTCGGCCGCCGGGACCCAGGGCATGGATGGAGCCCCGAGGCGGTGGGAG...
+```
+The `sequence_ID` field will contain the ID of the corresponding haplotype / variant as found in the metadata table files (see below). We generally expect each haplotype or variant to encode a unique cDNA sequence. However, should two haplotypes / variants encode the same sequence, the IDs will be separated by semicolon. The `start` field denotes the position of the canonical start codon within the cDNA sequence, indexed from 0.
+
+## Metadata tables
+
+ProHap and ProVar produce a tab-separated file with information about the corresponding haplotype / variant sequences:
+
+### ProHap output
 
 1. Haplotype table file provided in a tab-separated text-file format. The columns given by ProHap are:
  - `chromosome`
@@ -53,21 +81,19 @@ Furthermore, ProHap and ProVar produce additional files:
  - `splice_sites_affected`: List of splice sites affected by a variant, if any. (Splice site 0 happens between exon 1 and 2)
  - `occurrence_count`: Number of occurrences of this haplotype within the participants of the 1000 Genomes project (or within the cohort provided in the phased genotype VCF)
  - `frequency`: Frequency of this haplotype within the participants of the 1000 Genomes project (or within the cohort provided in the phased genotype VCF)
- - `frequency_population`: Frequency of this haplotype among populations (assignment of samples to populations given as input)
- - `frequency_superpopulation`: Frequency of this haplotype among superpopulations (assignment of samples to superpopulations given as input)
+ - `frequency_population`: Frequency of this haplotype among populations (assignment of individuals to populations given as input)
+ - `frequency_superpopulation`: Frequency of this haplotype among superpopulations (assignment of individuals to superpopulations given as input)
 
-2. FASTA file containing the translations of all haplotype cDNA sequences, before the removal of UTR sequences. The haplotype ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
-
-3. Tab-separated file containing the list of samples in which has each of the protein haplotype sequences been predicted. For example, if the file contains the following:
+2. Tab-separated file containing the list of samples in which has each of the protein haplotype sequences been predicted. For example, if the file contains the following:
 ```
 HaplotypeID     samples
 haplo_chr1_4    HG02572:2;HG02717:1
 ```
-The haplotype sequence `haplo_chr1_4` is encoded by the second copy of respective gene in sample HG02572 on strand 2, and the first copy in sample HG02717.
+The haplotype sequence `haplo_chr1_4` is encoded by the second copy of respective gene in individual HG02572, and the first copy in individual HG02717.
 
-## ProVar output
+### ProVar output
 
-1. Metadata file provided in a tab-separated text-file format. The columns given by ProVar are:
+Metadata file provided in a tab-separated text-file format. The columns given by ProVar are:
  - `chromosome`
  - `TranscriptID`: Identifier of the transcript in Ensembl format (ENSTxxx)
  - `transcript_biotype`: Biotype of the matching transcript in Ensembl.
@@ -81,5 +107,3 @@ The haplotype sequence `haplo_chr1_4` is encoded by the second copy of respectiv
  - `start_missing`: Boolean - is the canonical annotation of the start codon missing for this transcript?
  - `start_lost`: Boolean - does the variant cause a loss of the start codon?
  - `splice_site_affected`: Which splicing site, if any is affected by the variant. (Splice site 0 happens between exon 1 and 2)
-
-2. FASTA file containing the translations of all variant cDNA sequences, before the removal of UTR sequences. The variant ID matching the table below is specified in the _description_ part of the header line. Identical sequences are merged.
