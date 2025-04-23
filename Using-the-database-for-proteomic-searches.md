@@ -10,23 +10,62 @@ After obtaining a list of peptide-spectrum matches (PSMs), filter out decoy PSMs
 
 Along with the ProHap / ProVar pipeline, we provide a separate simple pipeline that will annotate and align the identified peptides with the matching genes, transcripts and alleles in the genome. The pipeline can be found in a separate GitHub repository as the [ProHap Peptide Annotator](https://github.com/ProGenNo/ProHap_PeptideAnnotator).
 
-### Input format and usage
+### Steps to annotate a list of PSMs:
 
-The pipeline requires Snakemake and Conda installed. You can install these following [this guide](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html), _Installation via Conda/Mamba_. 
-
-Examples of input files and configuration can be found along with the annotation pipeline. Follow the steps below to annotate a list of PSMs:
-
-1. Format your PSMs or peptides in a tab-separated file having the following four columns (additional columns do not matter):
-    - `ID`: Unique identifier for the PSM / peptide
-    - `Sequence`: Amino acid sequence of the peptide
-    - `Proteins`: List of protein accessions matching the concatenated FASTA file (e.g., `prot_123ab`), separated by semicolon
-    - `Positions`: Positions of the first amino acid within the proteins above \(indexed from 0\), separated by semicolon
-4. Clone the PeptideAnnotator repository: `git clone https://github.com/ProGenNo/ProHap_PeptideAnnotator.git; cd ProHap_PeptideAnnotator`
+1. Format your PSMs or peptides in a tab-separated file as described below
+2. Clone the PeptideAnnotator repository: `git clone https://github.com/ProGenNo/ProHap_PeptideAnnotator.git; cd ProHap_PeptideAnnotator`
 3. Create a new configuration file called `config.yaml` placed in the root of this repository (next to _Snakefile_) using [https://progenno.github.io/ProHap_PeptideAnnotator/](https://progenno.github.io/ProHap_PeptideAnnotator/), or based on the instructions in _config_example.yaml_
-4. Provide the path to the configuration file on line 2 of _Snakefile_.
+4. Provide the path to the configuration file on line 2 of _Snakefile_
 5. Activate the Conda environment to run Snakemake: `conda activate snakemake`
 6. Test Snakemake with a dry-run: `snakemake -c1 -n -q`
 7. Run the Snakemake pipeline to perform the annotation, specifying the number of available CPU cores in the `--cores` parameter. E.g., when using 30 cores, run `snakemake --cores 30 -p --use-conda`
+
+### Example
+
+Sample input files and configuration are provided in the PeptideAnnotator repository. Follow these steps to run the example workflow:
+
+```
+# Clone the repository
+git clone https://github.com/ProGenNo/ProHap_PeptideAnnotator.git;
+cd ProHap_PeptideAnnotator;
+
+# Copy the configuration to config.yaml
+cp config_example.yaml config.yaml;
+
+# Run Snakemake with the default configuration
+snakemake --cores 5 --use-conda
+```
+
+The sample output can be found in the `sample_output.tsv` file.
+
+## Input format
+
+### Required files:
+
+1. List of PSMs or peptides in a comma- or tab-separated or .parquet file having the following four columns (additional columns do not matter):
+    - `ID`: Identifier for the PSM / peptide - has to be unique per row.
+    - `Sequence`: Amino acid sequence of the peptide - if modifications and/or residues before and after are included, they will be ignored, and we consider I = L (e.g., "M.n[+42.021]PEPTIDEK2.A" will be understood as "PEPTLDEK").
+    - `Proteins`: List of protein accessions matching the concatenated FASTA file (e.g., `prot_123ab`), separated by semicolon (optional)
+    - `Positions`: Positions of the first amino acid within the proteins above \(indexed from 0\), separated by semicolon (optional)
+    - `Decoy`: Label distinguishing target and decoy peptides. Provide the decoy value \(e.g., "1" or "decoy"\) as an argument. (optional)
+2. Haplotype table provided by ProHap (if used)
+    - If using one of the publicly available ProHap databases, the haplotype table file is provided as the _F2_ file.
+3. Variant table provided by ProVar (if used)
+    - If using one of the publicly available ProHap databases, ProVar wasn't used and the variant table is not required.
+4. Concatenated FASTA file
+    - The final protein database produced by ProHap / ProVar. This can be either in the full or simplified format.
+5. If using the simplified FASTA format, provide the fasta headers in the separate file.
+
+### Formatting input files:
+
+There are no strict requirements at formatting the input file. However, the file should always contain a unique identifier for each line (i.e., each peptide or PSM), and the peptide sequence. Columns containing the identifiers of corresponding proteins, and positions of the peptides within the protein sequence are optional. Note, however, that inferring the protein IDs from the full FASTA file is computationally expensive and will be slow.
+
+Below is an example of an input file with complete information:
+```
+ID	Sequence	Proteins	Positions
+pep_fc539	K.GYEDGGLHLEC[57.0215]RSTGWYPQPQLQWSDAK.G	prot_8489;prot_2c867;prot_4293a;prot_4e288	155;132;113;113
+pep_1e5ccd	NYWGSVRR	prot_1003	632
+```
 
 ### Annotation output
 
