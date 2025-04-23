@@ -38,9 +38,7 @@ snakemake --cores 5 --use-conda
 
 The sample output can be found in the `sample_output.tsv` file.
 
-## Input format
-
-### Required files:
+### Input Files
 
 1. List of PSMs or peptides in a comma- or tab-separated or .parquet file having the following four columns (additional columns do not matter):
     - `ID`: Identifier for the PSM / peptide - has to be unique per row.
